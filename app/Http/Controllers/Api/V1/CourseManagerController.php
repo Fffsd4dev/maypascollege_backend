@@ -70,11 +70,12 @@ public function createCourse(Request $request)
         'excerpt' => 'required|string|max:320',
         'description' => 'nullable|string',
         'price' => 'nullable|numeric|min:0',
+        'discount_price'              => 'nullable|numeric|min:0',
         'featured_image' => 'required|mimes:jpg,jpeg,png|max:2048',
         'course_info_name' => 'required|array',
-        'course_info_name.*' => 'required|string|max:100|unique:course_data,course_info_key',
+        'course_info_name.*' => 'required|string|max:100',
         'course_info_value' => 'required|array',
-        'course_info_value.*' => 'required|string|max:1280'
+        'course_info_value.*' => 'required|string|max:200000'
     ]);
 
     // Ensure equal count of names and values
@@ -132,11 +133,12 @@ public function getCourse($course_id)
         'excerpt'            => 'sometimes|string|max:320',
         'description'        => 'sometimes|nullable|string',
         'price'              => 'sometimes|nullable|numeric|min:0',
+        'discount_price'              => 'sometimes|nullable|numeric|min:0',
         'featured_image'     => 'sometimes|mimes:jpg,jpeg,png|max:2048',
         'course_info_name'   => 'sometimes|array',
         'course_info_name.*' => 'sometimes|string|max:100',
         'course_info_value'  => 'sometimes|array',
-        'course_info_value.*'=> 'sometimes|string|max:1280'
+        'course_info_value.*'=> 'sometimes|string|max:200000'
     ]);
 
 $data = array_filter($data, fn($v) => !is_null($v));

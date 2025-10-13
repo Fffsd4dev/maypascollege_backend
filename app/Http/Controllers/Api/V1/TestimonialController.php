@@ -9,21 +9,27 @@ use Illuminate\Support\Facades\Storage;
 
 class TestimonialController extends Controller
 {
-    public function index(Request $request)
-    {
-        $query = Testimonial::query();
+public function index(Request $request)
+{
+    $query = Testimonial::select(
+        'testimonials.*',
+        'course.id as course_id',
+        'course.title as course_title'
+    );
 
-        if (!$request->user()) {
-            $query->where('is_approved', true);
-        }
-
-        $testimonials = $query->latest()->get();
-
-        return response()->json([
-            'message' => 'Retrieved successfully',
-            'data'    => $testimonials
-        ], 200);
+    if (!$request->user()) {
+        $query->where('is_approved', true);
     }
+
+    $testimonials = $query->join('course', 'testimonials.course_id', '=', 'course.id')
+                          ->paginate(10);
+
+    return response()->json([
+        'message' => 'Retrieved successfully',
+        'data'    => $testimonials
+    ], 200);
+}
+
 
     public function store(Request $request)
     {
@@ -34,11 +40,10 @@ class TestimonialController extends Controller
             'rating'         => 'nullable|integer|min:1|max:5',
             'student_photo'  => 'nullable|image|max:2048', // optional photo
         ]);
-
         if ($request->hasFile('student_photo')) {
+    
             $data['student_photo'] = $request->file('student_photo')->store('testimonials', 'public');
         }
-
         $testimonial = Testimonial::create($data);
 
         return response()->json([

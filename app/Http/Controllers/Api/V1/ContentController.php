@@ -25,13 +25,14 @@ class ContentController extends Controller
             'slug' => 'required|string|unique:pages,slug',
             'content' => 'required|string',
             'featured_image' => 'nullable|mimes:jpg,jpeg,png|max:2048',
+             'status'=>'nullable|string|max:10',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        $data = $request->only('title', 'slug', 'content');
+        $data = $request->only('title', 'slug', 'content','status');
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image_path'] = $this->storeImage($request->file('featured_image'));
@@ -59,13 +60,14 @@ class ContentController extends Controller
             'slug' => 'sometimes|string|unique:pages,slug,' . $id,
             'content' => 'sometimes|string',
             'featured_image' => 'nullable|mimes:jpg,jpeg,png|max:2048',
+             'status'=>'sometimes|string|max:10',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        $data = $request->only('title', 'slug', 'content');
+        $data = $request->only('title', 'slug', 'content','status');
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image_path'] = $this->storeImage($request->file('featured_image'));
@@ -98,6 +100,7 @@ class ContentController extends Controller
             'slug' => 'required|string|unique:blogs,slug',
             'content' => 'required|string',
             'author' => 'nullable|string|max:100',
+            'status'=>'nullable|string|max:10',
             'featured_image' => 'nullable|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -106,7 +109,7 @@ class ContentController extends Controller
         }
       
 
-        $data = $request->only('title', 'slug', 'content', 'author');
+        $data = $request->only('title', 'slug', 'content', 'author','status');
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image_path'] = $this->storeImage($request->file('featured_image'));
@@ -135,13 +138,14 @@ class ContentController extends Controller
             'content' => 'sometimes|string',
             'author' => 'sometimes|string|max:100',
             'featured_image' => 'nullable|mimes:jpg,jpeg,png|max:2048',
+             'status'=>'sometimes|string|max:10',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        $data = $request->only('title', 'slug', 'content', 'author');
+        $data = $request->only('title', 'slug', 'content', 'author','status');
 
         if ($request->hasFile('featured_image')) {
             $data['featured_image_path'] = $this->storeImage($request->file('featured_image'));

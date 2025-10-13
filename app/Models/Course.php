@@ -13,6 +13,7 @@ class Course extends Model
         'excerpt',
         'description',
         'price',
+        'discount_price',
         'featured_image_path',
     ];
 protected $table = 'course';

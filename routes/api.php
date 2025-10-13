@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\V1\ContentController;
 use App\Http\Controllers\Api\V1\FaqController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\Api\V1\TestimonialController;
+use App\Http\Controllers\Api\V1\FeaturedCoursesController;
 
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
@@ -36,6 +37,8 @@ Route::prefix('v1')->group(function () {
     Route::get('/faq/get/{id}', [FaqController::class, 'show']);
     Route::get('/testimonial/get/all', [TestimonialController::class, 'index']);
     Route::get('/testimonial/get/{id}', [TestimonialController::class, 'show']);
+    Route::get('/featured-courses/all', [FeaturedCoursesController::class, 'index']);
+    Route::get('/featured-courses/get/{id}', [FeaturedCoursesController::class, 'show']);
 
    
     // Protected Routes
@@ -46,6 +49,7 @@ Route::prefix('v1')->group(function () {
             Route::post('user/create', [UserController::class, 'createUser']);
             Route::get('users/all', [UserController::class, 'getUser']);
             Route::post('user/update/{id}', [UserController::class, 'updateUser']);
+            Route::get('/testimonial/get/all', [TestimonialController::class, 'index']);
         });
         Route::post('user/logout', [UserController::class, 'logout']);
        Route::prefix('course')->group(function () {
@@ -90,6 +94,11 @@ Route::prefix('contents')->group(function () {
     Route::post('/testimonial/create', [TestimonialController::class, 'store']);
     Route::post('/testimonial/update/{id}', [TestimonialController::class, 'update']);
     Route::post('/testimonial/delete/{id}', [TestimonialController::class, 'destroy']);
+    
+
+Route::post('/featured-courses/create', [FeaturedCoursesController::class, 'store']);
+Route::post('/featured-courses/update/{id}', [FeaturedCoursesController::class, 'update']);
+Route::post('/featured-courses/delete/{id}', [FeaturedCoursesController::class, 'destroy']);
 });
     });
 });
